@@ -44,7 +44,7 @@ public class ViewFactory {
                 case "register"->{
                     SceneManager.getInstanciaSceneManager().getStagePrincipal().setTitle("REGISTRO DE USUARIOS");
                     SceneManager.getInstanciaSceneManager().getStagePrincipal().setResizable(false);
-                    scene = loadFileFXML("RegisterView.fxml", 0, 0);
+                    scene = loadFileFXML("RegisterView.fxml", 400, 500);
                 }
                 default ->
                     scene = loadFileFXML("LoginView.fxml", 400, 500);

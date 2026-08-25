@@ -19,8 +19,16 @@ public class RegisterUserController implements Initializable {
     }
 
     @FXML
-    public void onCancel(MouseEvent event) {
+    public void onCancelUser(MouseEvent event) {
         ViewFactory viewFacto = new ViewFactory();
         viewFacto.viewRegister();
     }
+    
+    @FXML
+    public void onCreateUser(MouseEvent event){
+        
+    }
+    
+    
+    
 }
