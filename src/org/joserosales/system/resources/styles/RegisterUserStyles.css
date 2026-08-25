@@ -1,0 +1,21 @@
+.form-register {
+    -fx-background : #1S21E;
+}
+
+.form-register Label {
+    -fx-text-fill: black;
+    -fx-font-size: 16px;
+    -fx-font-family :"famiia";
+}
+.form-register TextField,
+.form-register PasswordField {
+    -fx-border-color: skyblue;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+    -fx-background-color:red;
+
+}
+
+
+
+
