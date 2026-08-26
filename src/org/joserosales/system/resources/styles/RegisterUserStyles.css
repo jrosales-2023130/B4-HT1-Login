@@ -1,5 +1,5 @@
 .form-register {
-    -fx-background : #1S21E;
+    -fx-background : #11221E;
 }
 
 .form-register Label {
@@ -9,7 +9,7 @@
 }
 .form-register TextField,
 .form-register PasswordField {
-    -fx-border-color: skyblue;
+    -fx-border-color: #ff6633;
     -fx-border-width: 2px;
     -fx-border-radius: 5px;
     -fx-background-color: #ff6633;

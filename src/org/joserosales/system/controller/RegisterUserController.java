@@ -7,6 +7,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
+import org.joserosales.system.service.UserService;
+import org.joserosales.system.service.UserStatus;
 import org.joserosales.system.utils.AlertInformation;
 import org.joserosales.system.utils.Validations;
 import org.joserosales.system.utils.ViewFactory;
@@ -25,8 +27,10 @@ public class RegisterUserController implements Initializable {
     private PasswordField pwdPassword;
     @FXML
     private PasswordField pwdConfirmPassword;
+
     private Validations validate = new Validations();
     private AlertInformation alertInfo = new AlertInformation();
+    private UserService UserService = new UserService();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -71,26 +75,59 @@ public class RegisterUserController implements Initializable {
             alertInfo.viewAlert("ERROR", "ERROR DE CAMPOS VACIOS",
                     "ERROR DE CAMPO",
                     "DEJO CAMPOS VACIOS DEL FORMULARIO");
-            return; // CORREGIDO: Movido DENTRO del if para que solo detenga si hay error
+            return;
         }
 
         // Longitud del texto 
         // name varchar(50) not null check( length (name)<= 50),
         // lastname varchar(50) not null check (length(lastname)<=50),
         // email varchar(25) not null check (length (email)<=25),
-        // user varchar (25) not null check (length (user) <= 25),
-        // password varchar (35) not null check ( length(password)<= 35),
+        // user varchar (25) 
+        // password varchar (35) 
+        String msgField = "";
 
-        if (validate.validateLengthText(user, 25) || 
-            validate.validateLengthText(name, 50) || 
-            validate.validateLengthText(lastName, 50) || 
-            validate.validateLengthText(email, 25) ||      // CORREGIDO: Cambiado de 50 a 25 (según tu SQL)
-            validate.validateLengthText(password, 35)) {   // CORREGIDO: Cambiado de 50 a 35 (según tu SQL)
-            
-            // Opcional: Podrías agregar una alerta aquí para avisar al usuario del error de longitud
+        if (validate.validateLengthText(user, 25) == false) {
+            msgField = "El campo USUARIO es mayor a 25 caracteres";
+        }
+        if (validate.validateLengthText(name, 50) == false) {
+            msgField = "El campo NOMBRES es mayor a 50 caracteres";
+
+        }
+        if (validate.validateLengthText(lastName, 50) == false) {
+            msgField = "El campo APELLIDOS es mayor a 50 caracteres";
+
+        }
+        if (validate.validateLengthText(email, 25) == false) {
+            msgField = "El campo EMAIL es mayor a 25 caracteres";
+
+        }
+        if (validate.validateLengthText(password, 35) == false) {
+            msgField = "El campo CONTRASENIA es mayor a 35 caracteres";
+
+        }
+        if (msgField.isEmpty() == false) {
+            alertInfo.viewAlert("ERROR", "ERROR DE CAMPO", "ERROR", msgField);
             return;
         }
-        
-        // Si llega hasta aquí, todo está correcto y puedes proceder a guardar
+        if (validate.equalsText(password, confirmPassword) == false) {
+            alertInfo.viewAlert("ERROR", "ERROR DE CONTRASENIA", "ERROR", "SUS CONTRASENiAS NO COINCIDEN");
+            return;
+        }
+        UserStatus status
+                = UserService.createUser(user, name, lastName, email, password);
+        switch (status) {
+            case UserStatus.ERROR_USER_CREATE ->
+                System.out.println("Error al crear un ctrl");
+            case UserStatus.USER_CREATED ->
+                System.out.println("Si se creo el usuario");
+            case UserStatus.FIELDS_EMPTY ->
+                System.out.println("Los campos no estan vacios");
+            case UserStatus.VALUE_LENGTH_INVALID ->
+                System.out.println("Validar longitud con exito");
+            default ->
+                System.out.println("Error desconocido");
+
+        }
     }
+
 }
