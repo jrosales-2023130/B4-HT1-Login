@@ -4,8 +4,12 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/C:/Users/Informatica/Desktop/BIM%204%20JGRH/S1/auditoria-usuarios-productos/src/org/joserosales/system/repository/UserRepository.java</file>
-            <file>file:/C:/Users/Informatica/Desktop/BIM%204%20JGRH/S1/auditoria-usuarios-productos/src/org/joserosales/system/repository/UserInterface.java</file>
             <file>file:/C:/Users/Informatica/Desktop/BIM%204%20JGRH/S1/auditoria-usuarios-productos/src/org/joserosales/system/config/ConexionDB.java</file>
+            <file>file:/C:/Users/Informatica/Desktop/BIM%204%20JGRH/S1/auditoria-usuarios-productos/src/org/joserosales/system/controller/RegisterUserController.java</file>
+            <file>file:/C:/Users/Informatica/Desktop/BIM%204%20JGRH/S1/auditoria-usuarios-productos/src/org/joserosales/system/utils/Verifications.java</file>
+            <file>file:/C:/Users/Informatica/Desktop/BIM%204%20JGRH/S1/auditoria-usuarios-productos/src/org/joserosales/system/controller/LoginController.java</file>
+            <file>file:/C:/Users/Informatica/Desktop/BIM%204%20JGRH/S1/auditoria-usuarios-productos/src/org/joserosales/system/utils/ViewFactory.java</file>
+            <file>file:/C:/Users/Informatica/Desktop/BIM%204%20JGRH/S1/auditoria-usuarios-productos/src/org/joserosales/system/resources/styles/RegisterUserStyles.css</file>
         </group>
     </open-files>
 </project-private>
