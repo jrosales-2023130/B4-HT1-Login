@@ -14,21 +14,20 @@ public class AlertInformation {
     /**
      * Muestra una ventana de alerta de JavaFX.
      *
-     * @param tipoAlerta Código numérico que indica el tipo de alerta (1:
-     * INFORMATION, 2: WARNING, 3: ERROR, 4: CONFIRMATION)
+     * @param tipoAlerta Tipo de alerta ("INFORMATION", "WARNING", "ERROR", "CONFIRMATION")
      * @param titulo El título de la ventana de la alerta
-     * @param encabezado El texto de encabezado (puede ser null para no
-     * mostrarlo)
+     * @param encabezado El texto de encabezado
      * @param mensaje El mensaje o contenido principal de la alerta
      */
     public void viewAlert(String tipoAlerta, String titulo, String encabezado, String mensaje) {
 
         AlertType tipo;
 
-        // El switch ahora compara Strings
+        // Compara el tipo de alerta de forma segura ignorando mayúsculas/minúsculas
         switch (tipoAlerta.toUpperCase()) {
             case "INFORMATION":
             case "INFO":
+            case "EXITO":
                 tipo = AlertType.INFORMATION;
                 break;
             case "WARNING":
@@ -43,7 +42,7 @@ public class AlertInformation {
                 tipo = AlertType.CONFIRMATION;
                 break;
             default:
-                tipo = AlertType.NONE;
+                tipo = AlertType.INFORMATION;
                 break;
         }
 
@@ -51,6 +50,8 @@ public class AlertInformation {
         alert.setTitle(titulo);
         alert.setHeaderText(encabezado);
         alert.setContentText(mensaje);
+        
+        // Muestra la alerta y pausa la ejecución hasta que el usuario la cierre (con OK o con la X)
         alert.showAndWait();
     }
 }

@@ -21,7 +21,7 @@ public class UserRepository
     public void create(User user) {
         try {
             callSP = conexionDB.getConnectionDB()
-                    .prepareCall("{call sp_create_users ( ?,?,?,?,?,? ) }");
+                    .prepareCall("{call sp_create_users ( ?,?,?,?,? ) }");
             callSP.setString(1, user.getName());
             callSP.setString(2, user.getLastname());
             callSP.setString(3, user.getEmial());

@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="400.0" stylesheets="@../resources/styles/LoginStyles.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.joserosales.system.controller.LoginController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="400.0" stylesheets="@../resources/styles/LoginStyles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.joserosales.system.controller.LoginController">
    <padding>
       <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
    </padding>
@@ -24,15 +24,15 @@
                </image>
             </ImageView>
             <Label styleClass="etiqueta" text="Login" />
-            <TextField styleClass="campo" />
+            <TextField fx:id="txtEmail" styleClass="campo" />
             <Label styleClass="etiqueta" text="Password" />
-            <PasswordField styleClass="campo" />
+            <PasswordField fx:id="pwdPassword" styleClass="campo" />
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                <children>
                   <Hyperlink onMouseClicked="#onRegister" styleClass="link" text="No tienes cuenta?" />
                </children>
             </HBox>
-            <Button id="btn-login" mnemonicParsing="false" text="Iniciar Sesion" />
+            <Button id="btn-login" mnemonicParsing="false" onMouseClicked="#onLogin" text="Iniciar Sesion" />
          </children>
       </VBox>
    </children>
