@@ -27,8 +27,20 @@ create procedure sp_create_users(in name_p varchar(50),
 
 Delimiter ;
 
-call sp_create_users("a", "a", "a@", "a", "a123");
+
 select * from Users;
+
+#Procedimiento faltante: usado por AuthenticationRepository (login) y UserRepository (validar existencia)
+Delimiter $$
+create procedure sp_find_user_by_email(in email_p varchar(25))
+begin
+    select id_user, name, lastname, email, user, password
+    from Users
+    where email = email_p
+    limit 1;
+end$$
+
+Delimiter ;
 
  
 

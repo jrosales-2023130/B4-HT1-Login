@@ -33,6 +33,36 @@ public class UserService {
         return iterations + ":" + Base64.getEncoder().encodeToString(salt) + ":" + Base64.getEncoder().encodeToString(hash);
     }
 
+    /**
+     * Verifica que una contraseña en texto plano corresponda al hash guardado
+     * en la BD (formato "iteraciones:saltBase64:hashBase64").
+     * Sin este método, el login nunca comprobaba la contraseña.
+     */
+    public static boolean verifyPassword(String password, String storedHash) {
+        try {
+            String[] parts = storedHash.split(":");
+            int iterations = Integer.parseInt(parts[0]);
+            byte[] salt = Base64.getDecoder().decode(parts[1]);
+            byte[] hash = Base64.getDecoder().decode(parts[2]);
+
+            PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, iterations, hash.length * 8);
+            SecretKeyFactory skf = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+            byte[] testHash = skf.generateSecret(spec).getEncoded();
+
+            return java.security.MessageDigest.isEqual(hash, testHash);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Busca un usuario por email (usado por AuthenticationService para
+     * validar existencia antes de intentar el login).
+     */
+    public User findUserByEmail(String email) {
+        return userRepo.findByEmail(email);
+    }
+
     public UserStatus createUser(String user, String name, String lastName,
             String email, String password) {
 

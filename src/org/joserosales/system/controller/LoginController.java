@@ -9,7 +9,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import org.joserosales.system.service.AuthenticationService;
 import org.joserosales.system.service.AuthenticationStatus;
+import static org.joserosales.system.service.AuthenticationStatus.LOGIN_SUCCESS;
+import static org.joserosales.system.service.AuthenticationStatus.NOT_EXIST_USER;
 import org.joserosales.system.utils.AlertInformation;
+import org.joserosales.system.utils.Session;
 import org.joserosales.system.utils.Validations;
 import org.joserosales.system.utils.ViewFactory;
 
@@ -67,6 +70,8 @@ public class LoginController implements Initializable {
                 viewFactory.viewRegister();
             }
             case LOGIN_SUCCESS -> {
+                // Guardamos al usuario logueado para que el Dashboard pueda mostrarlo
+                Session.getInstanciaSession().setCurrentUser(authService.getAuthenticatedUser());
                 viewFactory.viewDashboard();
             }
             default -> {

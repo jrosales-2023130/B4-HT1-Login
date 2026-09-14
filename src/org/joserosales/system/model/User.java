@@ -35,7 +35,7 @@ public class User {
         return idUser;
     }
 
-    public void getIdUser(String idUser) {
+    public void setIdUser(String idUser) {
         this.idUser = idUser;
     }
 

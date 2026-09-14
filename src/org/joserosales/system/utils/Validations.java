@@ -12,7 +12,7 @@ public class Validations {
     public Boolean emptyText(String text) {
         boolean isEmpty = false;
 
-        if (text.isEmpty() && text.isBlank()) {
+        if (text.isEmpty() || text.isBlank()) {
             isEmpty = true;
         }
         return isEmpty;

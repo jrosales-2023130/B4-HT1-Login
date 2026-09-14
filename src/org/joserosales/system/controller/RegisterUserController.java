@@ -25,7 +25,7 @@ public class RegisterUserController implements Initializable {
 
     private Validations validate = new Validations();
     private AlertInformation alertInfo = new AlertInformation();
-    private UserService UserService = new UserService();
+    private UserService userService = new UserService();
     private ViewFactory viewFactory = new ViewFactory();
 
     @Override
@@ -98,7 +98,7 @@ public class RegisterUserController implements Initializable {
             return;
         }
 
-        UserStatus status = UserService.createUser(user, name, lastName, email, password);
+        UserStatus status = userService.createUser(user, name, lastName, email, password);
         
         switch (status) {
             case UserStatus.ERROR_USER_CREATE -> {
