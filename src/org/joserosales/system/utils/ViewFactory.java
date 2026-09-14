@@ -16,10 +16,7 @@ public class ViewFactory {
     public Scene loadFileFXML(String nameFXML, int width, int height) {
         String pathOfFile = PATH_VIEWS + nameFXML;
         try {
-            //FXMLLoader
             FXMLLoader loaderFXML = new FXMLLoader();
-            //Leer la URL del archivo
-            //Llamar al archivo main
             URL urlFile = ClasePrincipal.class.getResource(pathOfFile);
             loaderFXML.setBuilderFactory(new JavaFXBuilderFactory());
             loaderFXML.setLocation(urlFile);
@@ -28,7 +25,6 @@ public class ViewFactory {
 
         } catch (IOException e) {
             throw new UncheckedIOException(e);
-
         }
     }
 
@@ -41,20 +37,35 @@ public class ViewFactory {
                     SceneManager.getInstanciaSceneManager().getStagePrincipal().setResizable(false);
                     scene = loadFileFXML("LoginView.fxml", 400, 500);
                 }
+                case "register" -> {
+                    SceneManager.getInstanciaSceneManager().getStagePrincipal().setTitle("REGISTRO DE USUARIOS");
+                    SceneManager.getInstanciaSceneManager().getStagePrincipal().setResizable(false);
+                    scene = loadFileFXML("RegisterView.fxml", 400, 500);
+                }
+                case "dashboard" -> {
+                    SceneManager.getInstanciaSceneManager().getStagePrincipal().setTitle("DASHBOARD PRINCIPAL");
+                    SceneManager.getInstanciaSceneManager().getStagePrincipal().setResizable(true);
+                    scene = loadFileFXML("DashboardView.fxml", 800, 600);
+                }
                 default ->
                     scene = loadFileFXML("LoginView.fxml", 400, 500);
             }
             SceneManager.getInstanciaSceneManager().changeScene(scene);
 
         } catch (NullPointerException objetoNulo) {
-            //Alert
-            System.out.println("error load scene");
+            System.out.println("error load scene: " + objetoNulo.getMessage());
         }
-
     }
 
     public void viewLogin() {
         loadScene("login");
     }
 
+    public void viewRegister() {
+        loadScene("register");
+    }
+
+    public void viewDashboard() {
+        loadScene("dashboard");
+    }
 }

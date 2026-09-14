@@ -23,8 +23,8 @@ public class User {
         this.user = user;
     }
 
-    public User(String idUser, String emial, String name, String lastname, String user) {
-        this.idUser = idUser;
+    public User(String password, String emial, String name, String lastname, String user) {
+        this.password = password;
         this.emial = emial;
         this.name = name;
         this.lastname = lastname;
@@ -35,7 +35,7 @@ public class User {
         return idUser;
     }
 
-    public void getIdUser(String idUser) {
+    public void setIdUser(String idUser) {
         this.idUser = idUser;
     }
 
